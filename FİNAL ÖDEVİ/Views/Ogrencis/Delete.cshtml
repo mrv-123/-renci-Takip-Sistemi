@@ -1,0 +1,52 @@
+﻿@model OdevProjesi.Models.Ogrenci
+
+@{
+    ViewBag.Title = "Kayıt Silme";
+}
+
+<div class="jumbotron" style="padding: 20px; background-color: #f8f9fa; border-bottom: 2px solid #ddd; margin-bottom:20px;">
+    <h2>🗑️ Kayıt Silme</h2>
+    <p class="lead">Aşağıdaki öğrenci kaydını silmek istediğinize emin misiniz?</p>
+</div>
+
+<div class="form-horizontal">
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.AdSoyad, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.AdSoyad, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @style = "background-color: white;" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Bolum, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Bolum, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @style = "background-color: white;" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.Puan, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-10">
+            @Html.EditorFor(model => model.Puan, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly", @style = "background-color: white;" } })
+        </div>
+    </div>
+
+    <div class="form-group">
+        <div class="col-md-offset-2 col-md-10">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.Id)
+
+                <button type="submit" class="btn btn-danger">
+                    <span class="glyphicon glyphicon-trash"></span> Kaydı Sil
+                </button>
+
+                <a href="/Ogrencis/Index" class="btn btn-default">
+                    <span class="glyphicon glyphicon-arrow-left"></span> Listeye Dön
+                </a>
+            }
+        </div>
+    </div>
+</div>

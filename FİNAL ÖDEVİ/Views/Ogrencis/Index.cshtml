@@ -1,0 +1,49 @@
+﻿@model IEnumerable<OdevProjesi.Models.Ogrenci>
+
+@{
+    ViewBag.Title = "Öğrenci Listesi";
+}
+
+<div class="jumbotron" style="padding: 20px; background-color: #f8f9fa; border-bottom: 2px solid #ddd;">
+    <h2>🎓 Öğrenci Yönetim Paneli</h2>
+    <p class="lead">Sisteme kayıtlı öğrencileri buradan yönetebilirsiniz.</p>
+    <p>
+        <a href="/Ogrencis/Create" class="btn btn-primary btn-lg">
+            <span class="glyphicon glyphicon-plus"></span> Yeni Öğrenci Ekle
+        </a>
+    </p>
+</div>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead>
+        <tr class="info" style="font-weight:bold; color:#31708f;">
+            <th>Adı Soyadı</th>
+            <th>Bölümü</th>
+            <th>Not Ortalaması</th>
+            <th style="width: 180px; text-align:center;">İşlemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td style="vertical-align:middle;">@Html.DisplayFor(modelItem => item.AdSoyad)</td>
+                <td style="vertical-align:middle;">@Html.DisplayFor(modelItem => item.Bolum)</td>
+
+                <td style="vertical-align:middle; font-weight:bold;">
+                    @Html.DisplayFor(modelItem => item.Puan)
+                </td>
+
+                <td style="text-align:center;">
+                    <a href="@Url.Action("Edit", "Ogrencis", new { id = item.Id })" class="btn btn-warning btn-sm">
+                        <span class="glyphicon glyphicon-pencil"></span> Güncelle
+                    </a>
+
+                    <a href="@Url.Action("Delete", "Ogrencis", new { id = item.Id })" class="btn btn-danger btn-sm">
+                        <span class="glyphicon glyphicon-trash"></span> Sil
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
